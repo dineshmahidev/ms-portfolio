@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './App.css'
 
 const PHONE_NUMBER = '+91 63791 38533'
@@ -697,6 +697,30 @@ const serviceBookingQuestions = {
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false)
+  const dropdownRef = useRef(null)
+
+  // Close dropdown on outside click or escape key
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setServicesDropdownOpen(false)
+      }
+    }
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setServicesDropdownOpen(false)
+        setMobileMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('touchstart', handleClickOutside)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('touchstart', handleClickOutside)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
   const [activeTab, setActiveTab] = useState('all')
 
   // Quick Service Callback State
@@ -854,11 +878,22 @@ function App() {
         <div className="by-header-inner">
           <a href="#home" className="by-brand">
             <div className="by-brand-logo-wrap">
-              <MSLogoGraphic width={58} height={40} color="#0A0A0A" swooshColor="#0A0A0A" accentColor="#0A0A0A" />
+              <img 
+                src="/images/ms-official-logo-black.png" 
+                alt="MS Logo" 
+                className="by-brand-logo-img"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  if (e.target.nextSibling) e.target.nextSibling.style.display = 'block';
+                }}
+              />
+              <div style={{ display: 'none' }}>
+                <MSLogoGraphic width={56} height={38} color="#0A0A0A" swooshColor="#0A0A0A" accentColor="#0A0A0A" />
+              </div>
             </div>
             <div className="by-brand-titles">
-              <span className="by-brand-name">INFOTECH</span>
-              <span className="by-brand-tagline">IT SOLUTIONS | SERVICES | SUPPORT</span>
+              <span className="by-brand-name">MS INFOTECH</span>
+              <span className="by-brand-tagline">YOUR IT PARTNER</span>
             </div>
           </a>
 
@@ -867,6 +902,7 @@ function App() {
             
             {/* Services Dropdown */}
             <div 
+              ref={dropdownRef}
               className={`by-nav-dropdown-wrap ${servicesDropdownOpen ? 'is-active' : ''}`}
               onMouseEnter={() => setServicesDropdownOpen(true)}
               onMouseLeave={() => setServicesDropdownOpen(false)}
@@ -1692,11 +1728,22 @@ function App() {
             <div className="by-footer-brand-col">
               <div className="by-footer-brand">
                 <div className="by-brand-logo-wrap by-footer-logo-wrap">
-                  <MSLogoGraphic width={60} height={42} color="#FFFFFF" swooshColor="#FFFFFF" accentColor="#FFD200" />
+                  <img 
+                    src="/images/ms-official-logo-white.png" 
+                    alt="MS INFOTECH Logo" 
+                    className="by-footer-logo-img"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      if (e.target.nextSibling) e.target.nextSibling.style.display = 'block';
+                    }}
+                  />
+                  <div style={{ display: 'none' }}>
+                    <MSLogoGraphic width={60} height={42} color="#FFFFFF" swooshColor="#FFFFFF" accentColor="#FFD200" />
+                  </div>
                 </div>
                 <div>
-                  <span className="by-brand-name by-white">INFOTECH</span>
-                  <p className="by-brand-tagline">IT SOLUTIONS | SERVICES | SUPPORT</p>
+                  <span className="by-brand-name by-white">MS INFOTECH</span>
+                  <p className="by-brand-tagline">YOUR IT PARTNER</p>
                 </div>
               </div>
               

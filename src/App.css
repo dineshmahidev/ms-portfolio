@@ -122,6 +122,22 @@ img {
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.by-brand-logo-img {
+  height: 42px;
+  max-width: 65px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.by-footer-logo-img {
+  height: 44px;
+  max-width: 70px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .by-brand:hover .by-brand-logo-wrap {
   transform: scale(1.05);
 }
@@ -243,39 +259,41 @@ img {
 
 .by-nav-dropdown-menu {
   position: absolute;
-  top: calc(100% + 10px);
-  left: -20px;
-  width: 410px;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  max-width: 90vw;
   background: var(--by-white);
   border: 2px solid var(--by-black);
   border-radius: 16px;
-  box-shadow: 5px 5px 0px var(--by-black);
-  padding: 0.75rem;
+  box-shadow: 6px 6px 0px var(--by-black);
+  padding: 0.85rem;
   z-index: 1050;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.3rem;
   animation: byDropdownFade 0.18s ease-out;
 }
 
 @keyframes byDropdownFade {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translate(-50%, -6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
   }
 }
 
 .by-dropdown-group-title {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #71717A;
-  padding: 0.35rem 0.6rem 0.2rem;
+  padding: 0.4rem 0.6rem 0.2rem;
 }
 
 .by-dropdown-divider {
@@ -286,9 +304,9 @@ img {
 
 .by-dropdown-item {
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-start !important;
   gap: 0.85rem !important;
-  padding: 0.6rem 0.75rem !important;
+  padding: 0.65rem 0.75rem !important;
   border-radius: 10px !important;
   transition: var(--by-transition);
   text-decoration: none !important;
@@ -297,8 +315,9 @@ img {
 }
 
 .by-dropdown-item:hover {
-  background: #FFFBEA !important;
+  background: #FFFDF0 !important;
   border-color: var(--by-yellow) !important;
+  transform: translateX(3px);
 }
 
 .by-dropdown-item-icon {
@@ -2292,6 +2311,30 @@ img {
    13. RESPONSIVE DESIGN
    ========================================================================== */
 
+@media (max-width: 1180px) and (min-width: 769px) {
+  .by-header-inner {
+    padding: 0 1.25rem;
+    gap: 0.85rem;
+  }
+  .by-nav-menu {
+    gap: 0.35rem;
+  }
+  .by-nav-menu a,
+  .by-nav-dropdown-trigger {
+    font-size: 0.84rem;
+    padding: 0.4rem 0.65rem;
+  }
+  .by-btn-whatsapp,
+  .by-btn-yellow {
+    padding: 0 0.85rem;
+    font-size: 0.82rem;
+    height: 38px;
+  }
+  .by-brand-name {
+    font-size: 1.25rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .by-hero-layout,
   .by-about-grid,
@@ -2373,6 +2416,52 @@ img {
 
   .by-nav-menu.is-open {
     display: flex;
+  }
+
+  .by-nav-dropdown-wrap {
+    width: 100%;
+  }
+
+  .by-nav-dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    background: #F4F4F5;
+  }
+
+  .by-nav-dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 1.5px solid var(--by-black) !important;
+    background: #FAFAFA !important;
+    border-radius: 12px !important;
+    margin-top: 0.5rem !important;
+    padding: 0.5rem !important;
+    gap: 0.35rem !important;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  .by-dropdown-item {
+    padding: 0.5rem 0.65rem !important;
+    background: var(--by-white) !important;
+    border: 1px solid #E4E4E7 !important;
+    border-radius: 8px !important;
+  }
+
+  .by-dropdown-item-title {
+    font-size: 0.86rem !important;
+  }
+
+  .by-dropdown-item-desc {
+    font-size: 0.72rem !important;
   }
 
   .by-hamburger {
