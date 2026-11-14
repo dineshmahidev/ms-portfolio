@@ -2338,8 +2338,23 @@ img {
 }
 
 @media (max-width: 768px) {
+  .by-container {
+    padding: 0 1rem;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
   .by-header-inner {
     padding: 0 1rem;
+    height: 66px;
+  }
+
+  .by-brand-name {
+    font-size: 1.2rem;
+  }
+
+  .by-brand-tagline {
+    font-size: 0.58rem;
   }
 
   .by-nav-menu {
@@ -2350,8 +2365,8 @@ img {
     right: 0;
     background: var(--by-white);
     flex-direction: column;
-    padding: 1.5rem;
-    gap: 1rem;
+    padding: 1.25rem 1rem;
+    gap: 0.75rem;
     border-bottom: 2px solid var(--by-black);
     box-shadow: var(--by-shadow-md);
   }
@@ -2376,30 +2391,191 @@ img {
   }
 
   .by-hero {
-    padding: 2.5rem 0 3.5rem;
+    padding: 1.75rem 0 3rem;
+  }
+
+  /* BRING HERO IMAGE CONTAINER TO TOP ON MOBILE ONLY */
+  .by-hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .by-hero-right {
+    order: -1; /* Image container displayed at the top on mobile */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .by-hero-left {
+    order: 1;
+    width: 100%;
   }
 
   .by-hero-title {
-    font-size: 2.1rem;
+    font-size: clamp(1.85rem, 6.5vw, 2.35rem);
+    line-height: 1.18;
+    word-break: break-word;
   }
 
-  .by-lookup-form {
+  .by-hero-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .by-hero-ctas {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
+  .by-hero-ctas .by-btn-yellow,
+  .by-hero-ctas .by-hero-direct-call {
+    width: 100%;
+    justify-content: center;
+    height: 48px;
+  }
+
+  .by-hero-trust-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+
+  .by-trust-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.3rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  /* Character Image Card & Badges */
   .by-char-frame-wrap {
     max-width: 320px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .by-char-card {
+    height: 380px;
+    width: 100%;
   }
 
   .by-float-top {
-    left: -10px;
-    top: 5px;
+    left: 8px;
+    top: 8px;
+    max-width: calc(100% - 16px);
   }
 
   .by-float-bottom {
-    right: -10px;
-    bottom: 5px;
+    right: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+  }
+
+  .by-floating-badge {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.74rem;
+    box-shadow: 2px 2px 0px var(--by-black);
+  }
+
+  /* FORMS: UNIFORM, COMFORTABLE 48PX TOUCH TARGET HEIGHT */
+  .by-lookup-card {
+    padding: 1.15rem 1rem;
+    width: 100%;
+  }
+
+  .by-lookup-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .by-lookup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .by-lookup-select-wrap,
+  .by-lookup-input-wrap,
+  .by-lookup-btn {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .by-lookup-select-wrap select {
+    height: 48px;
+    padding: 0 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .by-lookup-input-wrap {
+    padding: 0 0.85rem;
+  }
+
+  .by-lookup-input-wrap input {
+    height: 46px;
+    font-size: 0.9rem;
+  }
+
+  .by-lookup-btn {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+  }
+
+  /* Contact Card Form Height */
+  .by-contact-card {
+    padding: 1.5rem 1.15rem;
+    width: 100%;
+  }
+
+  .by-form-field {
+    margin-bottom: 0.95rem;
+  }
+
+  .by-form-field input,
+  .by-form-field select {
+    height: 48px;
+    padding: 0 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .by-form-field textarea {
+    min-height: 95px;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .by-form-submit-btn {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+
+  /* Category Filter Tabs */
+  .by-category-tabs {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .by-tab-btn {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.78rem;
   }
 
   .by-services-grid,
@@ -3093,27 +3269,67 @@ img {
 
 /* Mobile Modal Responsiveness */
 @media (max-width: 768px) {
+  .by-modal-overlay {
+    padding: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .by-modal-card {
+    max-height: 96vh;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0px var(--by-black);
+  }
+
   .by-modal-hero {
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.5rem 1.25rem;
-    gap: 1rem;
+    padding: 1.25rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .by-modal-title {
+    font-size: 1.35rem;
   }
 
   .by-modal-device-frame {
     width: 100%;
   }
 
+  .by-device-screen-inner {
+    height: 120px;
+  }
+
   .by-modal-stepper {
-    padding: 0.85rem 1rem;
+    padding: 0.75rem 0.85rem;
+    gap: 0.4rem;
+  }
+
+  .by-step-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
   }
 
   .by-step-text span {
     display: none;
   }
 
+  .by-step-text strong {
+    font-size: 0.78rem;
+  }
+
   .by-modal-body {
-    padding: 1.25rem;
+    padding: 1rem 0.85rem;
+  }
+
+  .by-input-field input {
+    height: 48px;
+    font-size: 0.9rem;
+  }
+
+  .by-input-field textarea {
+    min-height: 80px;
+    font-size: 0.9rem;
   }
 
   .by-options-grid {
@@ -3134,5 +3350,6 @@ img {
   .by-btn-next {
     width: 100%;
     justify-content: center;
+    height: 48px;
   }
 }

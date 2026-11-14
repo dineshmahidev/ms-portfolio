@@ -6,10 +6,10 @@ const PHONE_RAW = '916379138533'
 const ADDRESS = 'Thandam Palayam, Sivagiri, Erode – 638109, Tamil Nadu, India.'
 const WHATSAPP_LINK = `https://wa.me/${PHONE_RAW}?text=Hi%20MS%20INFOTECH%2C%20I%20need%20IT%20Support%20%2F%20App%20Development%20services`
 
-// Professional Indian Man in Yellow Shirt (Hero Character) + Authentic Natural Photography (Zero AI)
+// Professional Indian Man in Yellow Shirt (Hero Character)
 const realPhotos = {
-  heroIndianYellow: 'https://images.unsplash.com/photo-1633104502474-7db25edbd4e4?auto=format&fit=crop&w=1000&q=80',
-  heroIndianAlt: 'https://images.unsplash.com/photo-1726749298457-3f9cfb5bcf32?auto=format&fit=crop&w=1000&q=80',
+  heroIndianYellow: '/images/hero-engineer.jpg',
+  heroIndianAlt: '/images/hero-engineer.jpg',
   heroHardware: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80',
   heroNetwork: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
   heroServer: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
