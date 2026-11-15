@@ -22,6 +22,82 @@ const realPhotos = {
   officeModern: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1000&q=80',
 }
 
+// Mobile Horizontal Swipeable Container with Interactive Dot Indicators (Mobile Only)
+function MobileScrollTrack({ children, className = "" }) {
+  const scrollRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [childCount, setChildCount] = useState(0);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      const items = Array.from(scrollRef.current.children);
+      setChildCount(items.length);
+    }
+  }, [children]);
+
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const el = scrollRef.current;
+    const items = Array.from(el.children);
+    if (!items.length) return;
+
+    const scrollLeft = el.scrollLeft;
+    const containerCenter = scrollLeft + el.clientWidth / 2;
+
+    let closest = 0;
+    let minDiff = Infinity;
+    items.forEach((child, idx) => {
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const diff = Math.abs(containerCenter - childCenter);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+
+    setActiveIndex(closest);
+  };
+
+  const scrollToSlide = (idx) => {
+    if (!scrollRef.current) return;
+    const el = scrollRef.current;
+    const items = Array.from(el.children);
+    if (items[idx]) {
+      items[idx].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+      setActiveIndex(idx);
+    }
+  };
+
+  return (
+    <div className="by-mobile-carousel-wrap">
+      <div 
+        ref={scrollRef} 
+        className={`${className} by-mobile-snap-track`}
+        onScroll={handleScroll}
+      >
+        {children}
+      </div>
+      {childCount > 1 && (
+        <div className="by-mobile-dots-indicator" aria-hidden="true">
+          {Array.from({ length: childCount }).map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              className={`by-mobile-dot-btn ${idx === activeIndex ? 'active' : ''}`}
+              onClick={() => scrollToSlide(idx)}
+              aria-label={`Slide ${idx + 1} of ${childCount}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Authentic MS Official Vector Logo (Transparent Background + Solid Black Theme)
 const MSLogoGraphic = ({ width = 56, height = 40, color = "#0A0A0A", swooshColor = "#0A0A0A", accentColor = "#0A0A0A", className = "" }) => (
   <svg 
@@ -390,6 +466,79 @@ const approachSteps = [
     desc: 'We provide ongoing support and maintenance to keep your systems running smoothly 365 days a year.',
     tag: 'Continuous AMC',
   },
+]
+
+// Real Client Testimonials & Proven Case Studies
+const clientCaseStudies = [
+  {
+    id: 'krishi-lab',
+    name: 'Krishi Analytical Laboratory',
+    tagline: 'Water, Soil & Agricultural Testing Lab Portal',
+    link: 'https://krishilab25.in',
+    displayUrl: 'krishilab25.in',
+    hasLiveLink: true,
+    highlight: '25+ Clients in 1st Month',
+    category: 'Laboratory Website & Custom CMS Billing',
+    rating: 5,
+    metricValue: '25+ New Clients',
+    metricLabel: 'Acquired Within 30 Days of Launch',
+    scope: 'Responsive Landing Page + Lab CMS + Test Parameter Calculations + Custom Billing',
+    review: 'MS INFOTECH developed our complete laboratory web portal krishilab25.in with a modern landing page, comprehensive test catalog CMS, customizable billing, and automated test parameter calculation formulas. Within just one month of launching the website, our client secured 25+ new clients! Exceptional development speed and continuous technical support.',
+    deliverables: [
+      'Modern High-Conversion Landing Page',
+      'Laboratory CMS & Sample Management',
+      'Custom Test Parameter Calculation Engine',
+      'Automated & Customizable Bill Generation',
+      'Mobile-Friendly Reports & Client Portal'
+    ],
+    verifiedTag: 'Live Production Website'
+  },
+  {
+    id: 'shree-laxmi',
+    name: 'Shree Laxmi Enterprises',
+    tagline: 'Trading, Supply Chain & Commercial Operations',
+    link: 'https://shreelaxmi.in',
+    displayUrl: 'shreelaxmi.in',
+    hasLiveLink: true,
+    highlight: 'Automated Stock & Settlement Bills',
+    category: 'Inventory Tracking & Settlement Billing Engine',
+    rating: 5,
+    metricValue: '100% Automated',
+    metricLabel: 'Daily Stock Reconciliation & Settlements',
+    scope: 'Corporate Landing Page + Real-Time Inventory Tracking + Settlement Bill Generation Engine',
+    review: 'For shreelaxmi.in, MS INFOTECH built a professional landing page coupled with real-time inventory tracking and automated settlement bill generation. Our team previously spent hours reconciling stock and generating settlement invoices manually. Everything is now instant, accurate, and completely automated.',
+    deliverables: [
+      'Brand Landing Page & Product Showcase',
+      'Real-Time Inventory & Stock Tracking Ledger',
+      'Automated Settlement Bill Generation Engine',
+      'Vendor & Client Accounting Balances',
+      'Instant GST Invoices & Export Reports'
+    ],
+    verifiedTag: 'Live Production Platform'
+  },
+  {
+    id: 'kangeyam-weighbridge',
+    name: 'Kangeyam Industrial Weighbridge Stations',
+    tagline: '2 Heavy-Duty Industrial Units in Kangeyam',
+    link: null,
+    displayUrl: 'Deployed in Kangeyam, Tamil Nadu',
+    hasLiveLink: false,
+    highlight: 'Dual App Sync (Mobile + Desktop)',
+    category: 'Hardware IoT Sync, Desktop Software & Mobile App',
+    rating: 5,
+    metricValue: '2 Centers',
+    metricLabel: 'Synchronized Desktop & Mobile Operations',
+    scope: 'RS232 Weighbridge Hardware Integration + Windows Desktop Billing App + Real-Time Mobile App',
+    review: 'We required a robust solution for 2 weighbridge stations in Kangeyam. MS INFOTECH integrated serial hardware sensors to capture truck weights directly, created a lightning-fast Windows desktop slip billing application, and built a cloud-synced mobile app allowing owners to monitor live weighment operations remotely.',
+    deliverables: [
+      'Deployed for 2 Weighbridge Centers in Kangeyam',
+      'RS232 Serial Port Hardware Weight Sensor Sync',
+      'High-Speed Windows Desktop Slip Billing Software',
+      'Real-Time Mobile App for Remote Truck Weight Monitoring',
+      'Daily Tare, Gross & Net Weight Automated Ledgers'
+    ],
+    verifiedTag: '2 On-Site Deployments'
+  }
 ]
 
 // Service Diagnostic Questions & Dynamic Device Mockup Data
@@ -879,17 +1028,14 @@ function App() {
           <a href="#home" className="by-brand">
             <div className="by-brand-logo-wrap">
               <img 
-                src="/images/ms-official-logo-black.png" 
-                alt="MS Logo" 
+                src="/images/ms-official-logo.png" 
+                alt="MS INFOTECH Logo" 
                 className="by-brand-logo-img"
                 onError={(e) => {
-                  e.target.style.display = 'none';
-                  if (e.target.nextSibling) e.target.nextSibling.style.display = 'block';
+                  e.target.onerror = null;
+                  e.target.src = '/images/ms-official-logo-transparent.png';
                 }}
               />
-              <div style={{ display: 'none' }}>
-                <MSLogoGraphic width={56} height={38} color="#0A0A0A" swooshColor="#0A0A0A" accentColor="#0A0A0A" />
-              </div>
             </div>
             <div className="by-brand-titles">
               <span className="by-brand-name">MS INFOTECH</span>
@@ -982,6 +1128,7 @@ function App() {
             </div>
 
             <a href="#why-choose" onClick={() => setMobileMenuOpen(false)}>Why Choose Us</a>
+            <a href="#testimonials" onClick={() => setMobileMenuOpen(false)}>Case Studies</a>
             <a href="#about" onClick={() => setMobileMenuOpen(false)}>About Us</a>
             <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
           </nav>
@@ -1185,14 +1332,14 @@ function App() {
           <div className="by-container">
             <div className="by-stats-grid">
               <div className="by-stat-card">
-                <div className="by-stat-number">10+</div>
-                <div className="by-stat-label">IT Service Categories</div>
-                <div className="by-stat-sub">From Hardware to Cloud</div>
+                <div className="by-stat-number">45+</div>
+                <div className="by-stat-label">Projects Completed</div>
+                <div className="by-stat-sub">Web, Mobile, Desktop &amp; Hardware</div>
               </div>
               <div className="by-stat-card">
-                <div className="by-stat-number">100%</div>
-                <div className="by-stat-label">Tamil Nadu Coverage</div>
-                <div className="by-stat-sub">Home &amp; Business Locations</div>
+                <div className="by-stat-number">25+</div>
+                <div className="by-stat-label">Clients in 1st Month</div>
+                <div className="by-stat-sub">Proven Growth (krishilab25.in)</div>
               </div>
               <div className="by-stat-card">
                 <div className="by-stat-number">&lt; 30m</div>
@@ -1295,7 +1442,7 @@ function App() {
               </div>
             </div>
 
-            <div className="by-services-grid">
+            <MobileScrollTrack className="by-services-grid">
               {filteredServices.map((service) => (
                 <div key={service.num} className="by-service-card">
                   <div className="by-service-media">
@@ -1319,7 +1466,7 @@ function App() {
                   </div>
                 </div>
               ))}
-            </div>
+            </MobileScrollTrack>
           </div>
         </section>
 
@@ -1337,7 +1484,7 @@ function App() {
             </div>
 
             {/* Mobile App Development Trio (iOS, Android, React Native & Expo) */}
-            <div className="by-mobile-trio-grid">
+            <MobileScrollTrack className="by-mobile-trio-grid">
               <div className="by-trio-card">
                 <div className="by-trio-icon-box">{Icons.mobile}</div>
                 <h3>Android App Development</h3>
@@ -1371,7 +1518,7 @@ function App() {
                   <span className="by-pill-tag">React Native</span>
                 </div>
               </div>
-            </div>
+            </MobileScrollTrack>
 
             {/* Core Tech Stack Banner (iOS, Android, React Native, Expo, Laravel Backend) */}
             <div className="by-tech-stack-banner">
@@ -1381,7 +1528,7 @@ function App() {
                 <p>High performance mobile frontends paired with robust, secure backend architectures.</p>
               </div>
 
-              <div className="by-tech-items-grid">
+              <MobileScrollTrack className="by-tech-items-grid">
                 <div className="by-tech-item">
                   <div className="by-tech-icon-wrap">{Icons.code}</div>
                   <div>
@@ -1413,7 +1560,7 @@ function App() {
                     <span>High-Concurrency Data &amp; Secure Backups</span>
                   </div>
                 </div>
-              </div>
+              </MobileScrollTrack>
             </div>
 
             {/* 6 Development Services */}
@@ -1422,7 +1569,7 @@ function App() {
               <p className="by-sub-text">End-to-end software engineering built for performance, security, and scale.</p>
             </div>
 
-            <div className="by-dev-services-grid">
+            <MobileScrollTrack className="by-dev-services-grid">
               {devServicesList.map((item) => (
                 <div key={item.num} className="by-dev-card">
                   <div className="by-dev-card-top">
@@ -1443,7 +1590,7 @@ function App() {
                   </div>
                 </div>
               ))}
-            </div>
+            </MobileScrollTrack>
 
             {/* Types of Applications We Develop */}
             <div className="by-sub-heading-wrap" style={{ marginTop: '3.5rem' }}>
@@ -1451,7 +1598,7 @@ function App() {
               <p className="by-sub-text">From Concept to Launch – We Turn Your Ideas Into Reality.</p>
             </div>
 
-            <div className="by-app-types-grid">
+            <MobileScrollTrack className="by-app-types-grid">
               {appTypes.map((app, idx) => (
                 <div key={idx} className="by-app-type-card">
                   <div className="by-app-type-icon">{app.icon}</div>
@@ -1462,7 +1609,7 @@ function App() {
                   </div>
                 </div>
               ))}
-            </div>
+            </MobileScrollTrack>
 
             <div className="by-appdev-banner-cta">
               <div>
@@ -1542,7 +1689,7 @@ function App() {
               </p>
             </div>
 
-            <div className="by-pillars-grid">
+            <MobileScrollTrack className="by-pillars-grid">
               {whyChoosePillars.map((pillar, idx) => (
                 <div key={idx} className="by-pillar-card">
                   <div className="by-pillar-icon-box">{pillar.icon}</div>
@@ -1551,7 +1698,7 @@ function App() {
                   <div className="by-pillar-metric">{pillar.metric}</div>
                 </div>
               ))}
-            </div>
+            </MobileScrollTrack>
           </div>
         </section>
 
@@ -1566,7 +1713,7 @@ function App() {
               </p>
             </div>
 
-            <div className="by-approach-grid">
+            <MobileScrollTrack className="by-approach-grid">
               {approachSteps.map((step) => (
                 <div key={step.num} className="by-approach-card">
                   <div className="by-approach-top">
@@ -1578,6 +1725,109 @@ function App() {
                   <div className="by-approach-bar"></div>
                 </div>
               ))}
+            </MobileScrollTrack>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------------- 6.5 CLIENT TESTIMONIALS & CASE STUDIES */}
+        <section className="by-section by-testimonials-section" id="testimonials">
+          <div className="by-container">
+            <div className="by-section-header-center">
+              <span className="by-section-eyebrow">CLIENT RESULTS &amp; CASE STUDIES</span>
+              <h2 className="by-section-title">Trusted By Real Businesses Across Tamil Nadu</h2>
+              <p className="by-section-desc">
+                From specialized lab diagnostic platforms to corporate inventory systems and industrial weighbridge dual apps — explore our verified delivered projects.
+              </p>
+              
+              <div className="by-testi-headline-stat">
+                <span className="by-stat-highlight-chip">45+ Projects Completed</span>
+                <span className="by-stat-highlight-divider">•</span>
+                <span className="by-stat-highlight-text">Proven Growth &amp; 100% On-Time Delivery</span>
+              </div>
+            </div>
+
+            <MobileScrollTrack className="by-testimonials-grid">
+              {clientCaseStudies.map((cs) => (
+                <div key={cs.id} className="by-testi-card">
+                  <div className="by-testi-header">
+                    <div className="by-testi-meta-top">
+                      <span className="by-testi-badge">{cs.highlight}</span>
+                      <span className="by-testi-verified-pill">✓ {cs.verifiedTag}</span>
+                    </div>
+
+                    <div className="by-testi-stars">
+                      {[...Array(cs.rating)].map((_, i) => (
+                        <svg key={i} viewBox="0 0 20 20" fill="#FFD200" width="18" height="18">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+
+                    <h3 className="by-testi-name">{cs.name}</h3>
+                    <p className="by-testi-tagline">{cs.tagline}</p>
+                    <span className="by-testi-category-pill">{cs.category}</span>
+                  </div>
+
+                  <div className="by-testi-metric-callout">
+                    <div className="by-testi-metric-number">{cs.metricValue}</div>
+                    <div className="by-testi-metric-desc">{cs.metricLabel}</div>
+                  </div>
+
+                  <p className="by-testi-review-quote">
+                    &ldquo;{cs.review}&rdquo;
+                  </p>
+
+                  <div className="by-testi-deliverables-box">
+                    <span className="by-testi-deliverables-title">Key Capabilities Delivered:</span>
+                    <ul className="by-testi-deliverables-list">
+                      {cs.deliverables.map((item, idx) => (
+                        <li key={idx}>
+                          <span className="by-testi-check">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="by-testi-card-action">
+                    {cs.hasLiveLink ? (
+                      <a 
+                        href={cs.link} 
+                        target="_blank" 
+                        rel="noreferrer" 
+                        className="by-btn-yellow by-testi-visit-btn"
+                      >
+                        <span>Visit {cs.displayUrl}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" width="16" height="16">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                          <polyline points="15 3 21 3 21 9"></polyline>
+                          <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                      </a>
+                    ) : (
+                      <div className="by-testi-onsite-notice">
+                        <span className="by-onsite-dot"></span>
+                        <span>{cs.displayUrl}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </MobileScrollTrack>
+
+            {/* Bottom Project CTA Banner */}
+            <div className="by-testi-cta-banner">
+              <div className="by-testi-cta-info">
+                <span className="by-testi-cta-tag">ENTERPRISE &amp; MSME SOLUTIONS</span>
+                <h3 className="by-testi-cta-heading">Want a high-impact website, customized billing CMS, or mobile/desktop application?</h3>
+                <p className="by-testi-cta-sub">Join 45+ companies that chose MS INFOTECH as their long-term technology development &amp; IT partner.</p>
+              </div>
+              <div className="by-testi-cta-action">
+                <a href="#contact" className="by-btn-yellow by-testi-primary-btn">
+                  <span>Discuss Your Project</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -1733,13 +1983,10 @@ function App() {
                     alt="MS INFOTECH Logo" 
                     className="by-footer-logo-img"
                     onError={(e) => {
-                      e.target.style.display = 'none';
-                      if (e.target.nextSibling) e.target.nextSibling.style.display = 'block';
+                      e.target.onerror = null;
+                      e.target.src = '/images/ms-official-logo.png';
                     }}
                   />
-                  <div style={{ display: 'none' }}>
-                    <MSLogoGraphic width={60} height={42} color="#FFFFFF" swooshColor="#FFFFFF" accentColor="#FFD200" />
-                  </div>
                 </div>
                 <div>
                   <span className="by-brand-name by-white">MS INFOTECH</span>
@@ -1769,6 +2016,7 @@ function App() {
                 <li><a href="#app-dev">App Development</a></li>
                 <li><a href="#business-amc">Business AMC</a></li>
                 <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#testimonials">Case Studies &amp; Reviews</a></li>
                 <li><a href="#approach">Our Approach</a></li>
                 <li><a href="#contact">Contact Us</a></li>
               </ul>

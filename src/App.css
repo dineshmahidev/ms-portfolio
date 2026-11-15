@@ -33,8 +33,9 @@
   padding: 0;
 }
 
-html, body {
+html, body, #root, .by-app {
   width: 100%;
+  max-width: 100vw;
   margin: 0;
   padding: 0;
   background-color: var(--by-white);
@@ -44,6 +45,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  position: relative;
 }
 
 a {
@@ -600,11 +602,13 @@ img {
 .by-lookup-select-wrap {
   flex: 1 1 200px;
   min-width: 180px;
+  height: 48px;
 }
 
 .by-lookup-select-wrap select {
   width: 100%;
-  padding: 0.8rem 0.85rem;
+  height: 48px;
+  padding: 0 0.85rem;
   border: 2px solid var(--by-black);
   border-radius: 12px;
   font-size: 0.88rem;
@@ -618,6 +622,7 @@ img {
 .by-lookup-input-wrap {
   flex: 1 1 220px;
   min-width: 200px;
+  height: 48px;
   display: flex;
   align-items: center;
   background: var(--by-white);
@@ -644,7 +649,8 @@ img {
   width: 100%;
   border: none;
   background: transparent;
-  padding: 0.8rem 0;
+  padding: 0;
+  height: 100%;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--by-black);
@@ -1162,6 +1168,15 @@ img {
   background: var(--by-black);
   color: var(--by-yellow);
   box-shadow: 2px 2px 0px var(--by-yellow);
+}
+
+.by-mobile-carousel-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.by-mobile-dots-indicator {
+  display: none !important;
 }
 
 .by-services-grid {
@@ -1972,6 +1987,328 @@ img {
 }
 
 /* ==========================================================================
+   10.5 CLIENT TESTIMONIALS & CASE STUDIES
+   ========================================================================== */
+
+.by-testimonials-section {
+  background: #FAFAFA;
+  border-top: 2px solid var(--by-black);
+  position: relative;
+}
+
+.by-testi-headline-stat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--by-white);
+  border: 2px solid var(--by-black);
+  border-radius: var(--by-radius-pill);
+  padding: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+  box-shadow: 3px 3px 0px var(--by-black);
+  flex-wrap: wrap;
+}
+
+.by-stat-highlight-chip {
+  background: var(--by-yellow);
+  color: var(--by-black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 0.88rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--by-black);
+}
+
+.by-stat-highlight-divider {
+  color: #A1A1AA;
+  font-weight: 900;
+}
+
+.by-stat-highlight-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #3F3F46;
+}
+
+.by-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.75rem;
+}
+
+.by-testi-card {
+  background: var(--by-white);
+  border: 2px solid var(--by-black);
+  border-radius: 20px;
+  padding: 1.85rem;
+  box-shadow: 6px 6px 0px var(--by-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--by-transition);
+  position: relative;
+}
+
+.by-testi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px var(--by-black);
+}
+
+.by-testi-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.by-testi-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.by-testi-badge {
+  background: var(--by-yellow);
+  color: var(--by-black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--by-black);
+}
+
+.by-testi-verified-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #166534;
+  background: #DCFCE7;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid #86EFAC;
+}
+
+.by-testi-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 0.65rem;
+}
+
+.by-testi-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--by-black);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.25rem;
+}
+
+.by-testi-tagline {
+  font-size: 0.82rem;
+  color: #71717A;
+  margin-bottom: 0.65rem;
+  line-height: 1.4;
+}
+
+.by-testi-category-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--by-black);
+  background: #F4F4F5;
+  border: 1px solid #E4E4E7;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.by-testi-metric-callout {
+  background: #FFFDF0;
+  border: 2px dashed #EAB308;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.by-testi-metric-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--by-black);
+  line-height: 1.2;
+}
+
+.by-testi-metric-desc {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #71717A;
+  margin-top: 2px;
+}
+
+.by-testi-review-quote {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #27272A;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  background: #F8FAFC;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--by-yellow);
+  border-radius: 0 8px 8px 0;
+}
+
+.by-testi-deliverables-box {
+  border-top: 1px solid #E4E4E7;
+  padding-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.by-testi-deliverables-title {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #71717A;
+  margin-bottom: 0.5rem;
+}
+
+.by-testi-deliverables-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.by-testi-deliverables-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3F3F46;
+  line-height: 1.4;
+}
+
+.by-testi-check {
+  color: #16A34A;
+  font-weight: 900;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.by-testi-card-action {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid #F4F4F5;
+}
+
+.by-testi-visit-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  width: 100% !important;
+  height: 44px !important;
+  border-radius: var(--by-radius-pill) !important;
+  text-decoration: none !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+}
+
+.by-testi-visit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px var(--by-black);
+}
+
+.by-testi-onsite-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #F4F4F5;
+  border: 1.5px solid #E4E4E7;
+  border-radius: var(--by-radius-pill);
+  height: 44px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #3F3F46;
+}
+
+.by-onsite-dot {
+  width: 8px;
+  height: 8px;
+  background: #16A34A;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+/* Bottom Project CTA Banner */
+.by-testi-cta-banner {
+  background: var(--by-black);
+  color: var(--by-white);
+  border: 2px solid var(--by-black);
+  border-radius: 20px;
+  padding: 2.25rem 2.5rem;
+  margin-top: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 6px 6px 0px var(--by-yellow);
+}
+
+.by-testi-cta-tag {
+  display: inline-block;
+  background: var(--by-yellow);
+  color: var(--by-black);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  margin-bottom: 0.65rem;
+}
+
+.by-testi-cta-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--by-white);
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+.by-testi-cta-sub {
+  font-size: 0.88rem;
+  color: #D4D4D8;
+  line-height: 1.5;
+}
+
+.by-testi-primary-btn {
+  height: 48px !important;
+  padding: 0 1.75rem !important;
+  font-size: 0.94rem !important;
+  white-space: nowrap !important;
+  border-radius: var(--by-radius-pill) !important;
+}
+
+/* ==========================================================================
    11. CONTACT US SECTION
    ========================================================================== */
 
@@ -2378,6 +2715,18 @@ img {
   .by-footer-main-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .by-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .by-testi-cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+    gap: 1.25rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2468,15 +2817,30 @@ img {
     display: flex;
   }
 
-  .by-btn-whatsapp span,
-  .by-btn-yellow span {
+  .by-nav-actions .by-btn-whatsapp span,
+  .by-nav-actions .by-btn-yellow span {
     display: none;
   }
 
-  .by-btn-whatsapp,
-  .by-btn-yellow {
+  .by-nav-actions .by-btn-whatsapp,
+  .by-nav-actions .by-btn-yellow {
     padding: 0.55rem;
     border-radius: 50%;
+  }
+
+  .by-btn-next span,
+  .by-btn-submit span,
+  .by-modal-actions .by-btn-yellow span {
+    display: inline !important;
+    color: var(--by-black) !important;
+    font-weight: 800 !important;
+  }
+
+  .by-btn-next,
+  .by-btn-submit,
+  .by-modal-actions .by-btn-yellow {
+    border-radius: var(--by-radius-pill) !important;
+    padding: 0 1.25rem !important;
   }
 
   .by-hero {
@@ -2587,41 +2951,65 @@ img {
   }
 
   .by-lookup-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    width: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.55rem !important;
+    width: 100% !important;
   }
 
-  .by-lookup-select-wrap,
-  .by-lookup-input-wrap,
-  .by-lookup-btn {
-    width: 100%;
-    height: 48px;
-    min-height: 48px;
+  .by-lookup-select-wrap {
+    flex: 0 0 44px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    box-sizing: border-box !important;
   }
 
   .by-lookup-select-wrap select {
-    height: 48px;
-    padding: 0 0.85rem;
-    font-size: 0.9rem;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 0.85rem !important;
+    font-size: 0.88rem !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
   }
 
   .by-lookup-input-wrap {
-    padding: 0 0.85rem;
+    flex: 0 0 44px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 0.85rem !important;
+    display: flex !important;
+    align-items: center !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
   }
 
-  .by-lookup-input-wrap input {
-    height: 46px;
-    font-size: 0.9rem;
+  .by-lookup-input-wrap input,
+  .by-lookup-input {
+    height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 !important;
+    font-size: 0.88rem !important;
+    box-sizing: border-box !important;
   }
 
-  .by-lookup-btn {
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.92rem;
+  .by-lookup-form .by-btn-submit {
+    flex: 0 0 44px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: var(--by-radius-pill) !important;
+    box-sizing: border-box !important;
   }
 
   /* Contact Card Form Height */
@@ -2667,20 +3055,145 @@ img {
     font-size: 0.78rem;
   }
 
-  .by-services-grid,
-  .by-mobile-trio-grid,
-  .by-dev-services-grid,
-  .by-tech-items-grid,
-  .by-app-types-grid,
-  .by-pillars-grid,
-  .by-approach-grid {
-    grid-template-columns: 1fr;
+  .by-mission-vision-grid,
+  .by-contact-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ---------------------------------------------------------------- MOBILE HORIZONTAL SCROLL CAROUSEL & DOTS (SMALL SCREEN ONLY) */
+  .by-mobile-carousel-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    overflow: visible;
+  }
+
+  .by-mobile-snap-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 1rem !important;
+    padding: 8px 1rem 14px 1rem !important;
+    margin-left: -1rem !important;
+    margin-right: -1rem !important;
+    width: calc(100% + 2rem) !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .by-mobile-snap-track::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* Each Card Inside Mobile Horizontal Track */
+  .by-mobile-snap-track > * {
+    flex: 0 0 85% !important;
+    width: 85% !important;
+    max-width: 85% !important;
+    min-width: 270px !important;
+    scroll-snap-align: center !important;
+    scroll-snap-stop: normal !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    height: auto !important;
+  }
+
+  /* Interactive Pill / Dot Indicators (Mobile Only) */
+  .by-mobile-dots-indicator {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-top: 8px !important;
+    margin-bottom: 1.5rem !important;
+    width: 100% !important;
+  }
+
+  .by-mobile-dot-btn {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: #D4D4D8 !important;
+    border: 1.5px solid var(--by-black) !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    outline: none !important;
+  }
+
+  .by-mobile-dot-btn.active {
+    width: 26px !important;
+    background: var(--by-yellow) !important;
+    border-color: var(--by-black) !important;
+    box-shadow: 2px 2px 0px var(--by-black) !important;
+  }
+
+  .by-mission-vision-grid {
+    gap: 1rem !important;
+  }
+
+  .by-stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .by-stat-card {
+    border-right: none !important;
+    border-bottom: 2px solid var(--by-black) !important;
+    padding: 0.85rem 0.5rem !important;
+  }
+
+  .by-stat-card:last-child {
+    border-bottom: none !important;
+  }
+
+  .by-hero-trust-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-around !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .by-trust-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    font-size: 0.72rem !important;
+    word-break: break-word !important;
+  }
+
+  section,
+  .by-section,
+  .by-hero,
+  .by-testimonials-section,
+  .by-business-section {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
   }
 
   .by-appdev-banner-cta {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.75rem 1.25rem;
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 1.75rem 1.25rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .by-footer-main-grid {
@@ -3440,5 +3953,21 @@ img {
     width: 100%;
     justify-content: center;
     height: 48px;
+  }
+
+  .by-testi-headline-stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1rem;
+    width: 100%;
+  }
+
+  .by-stat-highlight-divider {
+    display: none;
+  }
+
+  .by-testi-card {
+    padding: 1.35rem 1.15rem;
   }
 }
